@@ -37,3 +37,5 @@ TESTING NOTES
 
 PROFILE CUSTOMIZATION UPDATE
 The full-body Avatar Studio has been removed. Tap the small profile face in the top bar to cycle through face expressions you have unlocked. Equip faces, auras, badges, frames, and titles in Collection. Crates and weekly rewards now award these compact profile collectibles. Existing progress uses the same psr-save-v2 local save key.
+
+Update note: The full Avatar Studio has been removed. The top profile uses collectible emoji icons, with equipable auras, frames, badges, and titles in Collection.
