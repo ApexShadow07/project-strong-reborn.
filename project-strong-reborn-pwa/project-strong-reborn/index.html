@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17392f">
+<meta name="description" content="Project Strong: Reborn — train, complete quests, level up, and grow your companions.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Project Strong: Reborn</title>
+<style>
+:root{color-scheme:dark;--bg:#101b19;--panel:#1a2925;--line:#30443d;--text:#f1f6f2;--muted:#a9bbb1;--green:#54c394;--deep:#17392f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:auto;padding:18px 15px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:800}.brand{font-size:22px;font-weight:950;letter-spacing:-.8px}.brand span{color:var(--green)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0}
+.hero{background:linear-gradient(130deg,#183f32,#18303a);border:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted)}.small{font-size:12px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.statgrid .panel{margin:0}
+.big{font-size:27px;font-weight:900}.bar{height:10px;background:#33463f;border-radius:30px;overflow:hidden;margin-top:8px}.fill{height:100%;background:var(--green);border-radius:30px;transition:width .25s}
+.pet{text-align:center;font-size:76px;padding:12px}.petname{text-align:center;font-size:22px;font-weight:900}
+button{font:inherit;color:inherit;cursor:pointer}.btn{border:1px solid var(--line);background:#22342e;padding:10px 13px;border-radius:12px;font-weight:750}
+.primary{background:#287b58;border-color:#287b58;color:white}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.tabs button{font-size:13px;padding:11px 5px}
+.quest{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.quest:last-child{border:0}
+.questinfo{flex:1;min-width:0}.questinfo p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.tag{font-size:11px;border:1px solid var(--line);padding:4px 8px;border-radius:20px;color:var(--muted)}
+ul{padding-left:20px;line-height:1.8;font-size:14px}.session{margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:14px}
+section[hidden]{display:none!important}.achievement{padding:12px 0;border-bottom:1px solid var(--line)}.achievement:last-child{border:0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e7fff1;color:#123527;padding:12px 18px;border-radius:14px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<main>
+ <header class="top"><div><div class="eyebrow">YOUR TRAINING ADVENTURE</div><div class="brand">PROJECT STRONG <span>: REBORN</span></div></div><button class="btn" id="sound">🔊 Sound ON</button></header>
+ <div class="panel hero">
+  <div class="row"><div><div class="small">PLAYER PROFILE</div><div class="big" id="level">LEVEL 1</div><div class="small" id="rank">Rookie Trainer</div></div><div style="text-align:right"><div class="small">TOTAL XP</div><div class="big" id="xp">0</div><div class="small">REBIRTHS: <b id="rebirths">0</b></div></div></div>
+  <div class="row small" style="margin-top:17px"><span>LEVEL PROGRESS</span><span id="xptext">0 / 100 XP</span></div><div class="bar"><div class="fill" id="xpbar" style="width:0%"></div></div>
+ </div>
+ <div class="statgrid"><div class="panel"><div class="small muted">WORKOUTS COMPLETED</div><div class="big" id="workouts">0</div></div><div class="panel"><div class="small muted">QUESTS COMPLETED</div><div class="big" id="quests">0</div></div></div>
+ <div class="panel">
+  <div class="row"><b>🐾 YOUR COMPANION</b><span class="tag" id="petstage">STAGE 1</span></div><div class="pet" id="petemoji">🌱</div><div class="petname" id="petname">Sproutling</div><div class="muted small" style="text-align:center" id="petdesc">A tiny companion ready to grow with you.</div>
+  <div class="row small" style="margin-top:15px"><span>EVOLUTION</span><span id="petprogress">LEVEL 1 / 5</span></div><div class="bar"><div class="fill" id="petbar" style="width:0%"></div></div><div class="small muted" style="text-align:center;margin-top:8px" id="petnext"></div><div class="small muted" id="legacy" style="margin-top:12px"></div>
+ </div>
+ <nav class="tabs"><button class="btn primary" data-tab="quests">⚔️ Quests</button><button class="btn" data-tab="training">🏋️ Training</button><button class="btn" data-tab="achievements">🏆 Achievements</button></nav>
+ <section id="quests">
+  <div class="panel"><div class="row"><b>⚔️ DAILY QUESTS</b><span class="tag" id="date"></span></div><p class="small muted">Small missions. Steady progress. Recovery counts.</p><div id="questlist"></div></div>
+ </section>
+ <section id="training" hidden>
+  <div class="panel"><b>🏋️ TRAINING HQ</b><p class="small muted">A gentle five-day rotation with two recovery days. Keep every movement controlled, take breaks, and stop if anything hurts. Ask a trusted adult to help check your form.</p><div id="sessions"></div></div>
+ </section>
+ <section id="achievements" hidden>
+  <div class="panel"><b>🏆 ACHIEVEMENT HALL</b><p class="small muted">Original achievement chimes — rare unlocks get a special sound.</p><div id="achievementlist"></div></div>
+ </section>
+ <div class="panel"><b>📜 ADVENTURE LOG</b><div id="history" class="small muted" style="margin-top:10px">Your journey starts here.</div></div>
+ <div class="panel"><b>✨ REBIRTH PORTAL</b><p class="small muted">Reach level 100 to begin again with a new companion. Your old pets, achievements, and workout history stay saved.</p><button class="btn primary" id="rebirth" disabled>🔒 Requires Level 100</button></div>
+ <footer>PROJECT STRONG · FREE · YOUR JOURNEY, YOUR PACE<br><button class="btn" id="export" style="margin-top:10px">Export my save</button> <button class="btn" id="reset" style="margin-top:10px">Reset demo</button></footer>
+</main><div id="toast"></div>
+<script src="app.js"></script>
+</body></html>

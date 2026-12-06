@@ -1,0 +1,14 @@
+{
+  "name": "Project Strong: Reborn",
+  "short_name": "Strong Reborn",
+  "description": "Train, complete quests, level up, and grow your companions.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101b19",
+  "theme_color": "#17392f",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
