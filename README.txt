@@ -33,3 +33,7 @@ TESTING NOTES
 - Weekly challenge: complete any 3 daily quests during the current week, then claim the rotating cosmetic reward.
 - Accolades award points once when their conditions are met. Some difficult accolades also unlock cosmetics; ordinary accolades only add score.
 - Cosmetic items can be equipped from Collection. Duplicate items convert to 25 shards.
+
+
+PROFILE CUSTOMIZATION UPDATE
+The full-body Avatar Studio has been removed. Tap the small profile face in the top bar to cycle through face expressions you have unlocked. Equip faces, auras, badges, frames, and titles in Collection. Crates and weekly rewards now award these compact profile collectibles. Existing progress uses the same psr-save-v2 local save key.
