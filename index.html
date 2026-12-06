@@ -33,8 +33,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 #toast.show{opacity:1}
 
 .profile-chip{display:flex;align-items:center;gap:8px;background:#101e31;border:1px solid #2b4260;border-radius:16px;padding:6px 10px;min-width:0}
-.mini-avatar{width:43px;height:43px;border:2px solid #328ff0;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#12345b,#080b12);font-size:23px;position:relative;flex-shrink:0}
-.mini-avatar:before{content:"";position:absolute;inset:-8px;border:3px solid var(--aura-color,transparent);border-radius:19px;box-shadow:0 0 12px var(--aura-glow,transparent);pointer-events:none;opacity:var(--aura-opacity,0)}.mini-avatar:after{content:"";position:absolute;inset:-4px;border:2px solid var(--frame,#328ff0);border-radius:16px;pointer-events:none}
+.profile-emoji{width:43px;height:43px;border:2px solid #328ff0;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#12345b,#080b12);font-size:23px;position:relative;flex-shrink:0}
+.profile-emoji:before{content:"";position:absolute;inset:-8px;border:3px solid var(--aura-color,transparent);border-radius:19px;box-shadow:0 0 12px var(--aura-glow,transparent);pointer-events:none;opacity:var(--aura-opacity,0)}.profile-emoji:after{content:"";position:absolute;inset:-4px;border:2px solid var(--frame,#328ff0);border-radius:16px;pointer-events:none}
 .profile-chip .small{line-height:1.3}.tabs{grid-template-columns:repeat(3,1fr)}
 .cosmetic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .cosmetic-card,.accolade-card{background:#0d1726;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
@@ -51,7 +51,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 </head>
 <body>
 <main>
- <header class="top"><div><div class="eyebrow">YOUR TRAINING ADVENTURE</div><div class="brand">PROJECT STRONG <span>: REBORN</span></div></div><div style="display:flex;align-items:center;gap:8px"><div class="profile-chip" id="profileChip"><div class="mini-avatar" id="miniAvatar" role="button" tabindex="0" aria-label="Change profile emoji"><span id="miniFace">🌟</span><span id="miniBadge" style="position:absolute;right:-5px;bottom:-5px;font-size:13px;background:#10243b;border:1px solid #4c9fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center">🔰</span></div><div><b id="profileLevel">LEVEL 1</b><div class="small muted" id="profileTitle">ROOKIE</div></div></div><button class="btn" id="sound">🔊</button></div></header>
+ <header class="top"><div><div class="eyebrow">YOUR TRAINING ADVENTURE</div><div class="brand">PROJECT STRONG <span>: REBORN</span></div></div><div style="display:flex;align-items:center;gap:8px"><div class="profile-chip" id="profileChip"><div class="profile-emoji" id="profileEmoji" role="button" tabindex="0" aria-label="Change profile emoji"><span id="profileEmojiIcon">🌟</span><span id="profileBadge" style="position:absolute;right:-5px;bottom:-5px;font-size:13px;background:#10243b;border:1px solid #4c9fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center">🔰</span></div><div><b id="profileLevel">LEVEL 1</b><div class="small muted" id="profileTitle">ROOKIE</div></div></div><button class="btn" id="sound">🔊</button></div></header>
  <div class="panel hero">
   <div class="row"><div><div class="small">PLAYER PROFILE</div><div class="big" id="level">LEVEL 1</div><div class="small" id="rank">Rookie Trainer</div></div><div style="text-align:right"><div class="small">TOTAL XP</div><div class="big" id="xp">0</div><div class="small">REBIRTHS: <b id="rebirths">0</b></div></div></div>
   <div class="row small" style="margin-top:17px"><span>LEVEL PROGRESS</span><span id="xptext">0 / 100 XP</span></div><div class="bar"><div class="fill" id="xpbar" style="width:0%"></div></div>

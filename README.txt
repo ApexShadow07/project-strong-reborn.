@@ -1,41 +1,29 @@
-PROJECT STRONG: REBORN — UPDATE 2 PACKAGE
+PROJECT STRONG: REBORN — NO AVATAR SYSTEM UPDATE
 
-NEW IN THIS UPDATE
-- Player profile chip with equipped badge, title, and profile frame.
-- Avatar Studio with a layered character preview, face selection, outfit skins, hair, accessories, and visible aura/frame effects.
-- Cosmetic Collection with category filters and equip/unequip behavior.
-- Reward Vault with milestone crates that award actual collection items.
-- Weekly challenges that award a rotating cosmetic item.
-- Duplicate cosmetics convert into 25 cosmetic shards.
-- Accolades system with 32 challenges across progression, training, quests, consistency, collection, rebirth, and secret categories.
-- Accolade Score, completion percentage, and exclusive cosmetic rewards for selected difficult accolades.
-- Rebirth confirmation; cosmetics, accolades, score, achievements, and workout history remain.
-- Backward-compatible save migration using the existing psr-save-v2 local save key.
-- Service worker cache version updated to v3.
+WHAT THIS VERSION DOES
+- Completely removes the Avatar tab and Avatar Studio.
+- Removes the full-body character creator and all body, hair, outfit, and accessory customization.
+- Keeps only the small emoji profile icon in the top bar. Tap it to cycle through emoji collectibles you own.
+- Keeps profile auras, frames, badges, and titles as compact profile collectibles.
+- Keeps the Collection, Rewards, Accolades, Achievements, Training, Quests, companion, XP, levels, and Rebirth systems.
+- Keeps milestone crates, weekly rewards, cosmetic inventory, duplicate-to-shards behavior, and Accolade rewards.
+- Existing local save key remains psr-save-v2. Old avatar-only save fields are ignored/removed during migration; levels, XP, quests, workouts, achievements, collection, crates, accolades, and history are preserved.
+- Service worker cache updated to v6.
 
-PUBLISHING THE UPDATE
-1. Keep a backup: open the current app and use Export my save if you want a separate copy of your progress.
+PUBLISHING
+1. Export your save in the current app as a backup before replacing files.
 2. Extract this ZIP.
 3. Open the extracted project-strong-reborn folder.
-4. Upload ALL files inside that folder to the existing GitHub repository apexshadow07/project-strong-reborn. Do not upload the ZIP itself.
-5. Commit the changes to the main branch.
-6. Wait for GitHub Pages to publish.
-7. On iPhone, open https://apexshadow07.github.io/project-strong-reborn/ in Safari, refresh, then close and reopen the installed app. The service worker cache version is bumped to v3.
+4. Upload all files inside it to the existing GitHub repository apexshadow07/project-strong-reborn. Do not upload the ZIP itself.
+5. Commit the changes to the main branch and wait for GitHub Pages to publish.
+6. Refresh the website. On iPhone, open the site in Safari, refresh, then close and reopen the installed app.
 
-IMPORTANT SAVE NOTES
-- The app continues using the existing psr-save-v2 key so existing local progress is migrated instead of intentionally reset.
-- Saves are local to each device/browser. They do not automatically sync between computer and phone.
-- Export my save creates a JSON backup. Keep it private.
-- Do not use Reset demo unless you intentionally want to erase local progress.
+SAVE NOTES
+- The app continues using psr-save-v2 to preserve existing local progress.
+- Saves are stored separately on each device/browser and do not automatically sync.
+- Keep your exported JSON save private. Do not use Reset demo unless you intentionally want to erase local progress.
 
-TESTING NOTES
-- Crates unlock at level milestones (10, 20, ... 100).
-- Weekly challenge: complete any 3 daily quests during the current week, then claim the rotating cosmetic reward.
-- Accolades award points once when their conditions are met. Some difficult accolades also unlock cosmetics; ordinary accolades only add score.
-- Cosmetic items can be equipped from Collection. Duplicate items convert to 25 shards.
-
-
-PROFILE CUSTOMIZATION UPDATE
-The full-body Avatar Studio has been removed. Tap the small profile face in the top bar to cycle through face expressions you have unlocked. Equip faces, auras, badges, frames, and titles in Collection. Crates and weekly rewards now award these compact profile collectibles. Existing progress uses the same psr-save-v2 local save key.
-
-Update note: The full Avatar Studio has been removed. The top profile uses collectible emoji icons, with equipable auras, frames, badges, and titles in Collection.
+FEATURE NOTES
+- There is no Avatar tab, Avatar Studio, body avatar, outfit, hair, or accessory system in this version.
+- The small emoji at the top is a profile icon only. Auras, frames, badges, and titles decorate that compact profile icon.
+- Accolades award points once when completed. Some difficult accolades also unlock profile collectibles; ordinary accolades award score only.
