@@ -38,6 +38,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 .profile-chip .small{line-height:1.3}.tabs{grid-template-columns:repeat(4,1fr)}
 .avatar-stage{min-height:230px;border:1px solid #2b4260;border-radius:18px;background:radial-gradient(circle at 50% 35%,#183c65,#0b1422 70%);display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;overflow:hidden;margin:12px 0}
 .avatar-figure{width:138px;height:176px;position:relative;display:flex;align-items:center;flex-direction:column;justify-content:flex-start;filter:drop-shadow(0 8px 12px #0008)}
+.avatar-svg{width:min(230px,72vw);height:225px;position:relative;z-index:2;filter:drop-shadow(0 9px 12px #0009);overflow:visible}.avatar-stage{min-height:300px;gap:2px;cursor:pointer;outline:none}.avatar-stage:focus-visible{box-shadow:0 0 0 3px #8cc8ff}.avatar-stage .avatar-frame{inset:8px}.avatar-stage .avatar-aura{inset:30px 25%;z-index:1}
 .avatar-head{width:76px;height:76px;border-radius:48% 48% 45% 45%;background:#e6b995;border:3px solid #f4d2b6;display:grid;place-items:center;font-size:43px;z-index:2;position:relative}
 .avatar-hair{position:absolute;top:-9px;font-size:39px;z-index:3}.avatar-accessory{position:absolute;top:49px;right:5px;font-size:27px;z-index:4}
 .avatar-body{width:110px;height:88px;border-radius:32px 32px 18px 18px;margin-top:5px;background:linear-gradient(145deg,#168bff,#07417e);border:3px solid #8cc8ff;display:grid;place-items:center;font-size:30px;z-index:1}
@@ -86,7 +87,25 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
  </section>
  <section id="avatar" hidden>
   <div class="panel"><div class="row"><b>🧑 PLAYER CUSTOMIZATION</b><span class="tag">AVATAR STUDIO</span></div>
-   <div class="avatar-stage" id="avatarStage"><div class="avatar-frame" id="stageFrame"></div><div class="avatar-aura" id="stageAura"></div><div class="avatar-figure"><div class="avatar-hair" id="stageHair">💈</div><div class="avatar-head" id="stageFace">🙂</div><div class="avatar-accessory" id="stageAccessory"></div><div class="avatar-body" id="stageOutfit">🔵</div><div class="avatar-legs"><div class="avatar-leg"></div><div class="avatar-leg"></div></div></div><div class="small muted" id="stageTitle">ROOKIE</div><div class="tag" id="stageBadge" style="margin-top:5px">🔰 First Steps</div></div>
+   <div class="avatar-stage" id="avatarStage" role="button" tabindex="0" aria-label="Tap to change your avatar expression">
+    <div class="avatar-frame" id="stageFrame"></div><div class="avatar-aura" id="stageAura"></div>
+    <svg class="avatar-svg" viewBox="0 0 220 235" role="img" aria-label="Your customizable player character">
+     <ellipse cx="110" cy="222" rx="65" ry="8" fill="#020711" opacity=".55"/>
+     <path id="avatarPants" d="M76 151 L144 151 L139 204 L116 204 L110 169 L104 204 L81 204 Z" fill="#172c46" stroke="#8bbde9" stroke-width="3" stroke-linejoin="round"/>
+     <path id="avatarShoes" d="M79 198 L105 198 L105 213 L70 213 Q68 204 79 198 M116 198 L141 198 Q151 204 149 213 L115 213 Z" fill="#dcecff" stroke="#071b35" stroke-width="3" stroke-linejoin="round"/>
+     <path id="avatarArms" d="M76 100 Q60 105 56 132 L48 164 Q48 174 58 175 Q67 176 70 165 L88 128 M144 100 Q160 105 164 132 L172 164 Q172 174 162 175 Q153 176 150 165 L132 128" fill="none" stroke="#d7a982" stroke-width="16" stroke-linecap="round"/>
+     <path id="avatarBody" d="M78 91 Q110 78 142 91 L153 151 Q110 164 67 151 Z" fill="#168bff" stroke="#9bd2ff" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M91 99 L110 116 L129 99" fill="none" stroke="#d8efff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+     <rect x="101" y="69" width="18" height="26" rx="8" fill="#d7a982"/>
+     <ellipse id="avatarHead" cx="110" cy="52" rx="34" ry="39" fill="#d7a982" stroke="#f1c8a6" stroke-width="3"/>
+     <path id="avatarHair" d="M76 49 Q72 9 111 10 Q149 10 145 51 Q134 34 119 31 Q99 43 76 49 Z" fill="#263246" stroke="#111a29" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M94 53 Q98 49 103 53 M118 53 Q123 49 128 53" fill="none" stroke="#263246" stroke-width="3.5" stroke-linecap="round"/>
+     <circle cx="99" cy="60" r="2.8" fill="#152238"/><circle cx="122" cy="60" r="2.8" fill="#152238"/>
+     <path id="avatarMouth" d="M101 73 Q110 81 119 73" fill="none" stroke="#8d4c48" stroke-width="2.8" stroke-linecap="round"/>
+     <text id="stageAccessory" x="145" y="37" font-size="27" text-anchor="middle"></text>
+    </svg>
+    <div class="small muted" id="stageTitle">ROOKIE</div><div class="tag" id="stageBadge" style="margin-top:5px">🔰 First Steps</div>
+   </div>
    <p class="small muted">Tap your character to cycle face expressions. Equip unlocked skins, hair, accessories, auras, frames, badges, and titles in your Collection.</p><div class="row"><b>Currently equipped</b><span class="tag" id="equippedSummary">Starter set</span></div><div id="avatarEquipSummary" class="small muted" style="margin-top:8px"></div><button class="btn" data-goto="collection" style="margin-top:12px">Open Collection →</button>
   </div>
  </section>
