@@ -1,34 +1,35 @@
-PROJECT STRONG: REBORN — FREE PWA PACKAGE
+PROJECT STRONG: REBORN — UPDATE 2 PACKAGE
 
-WHAT'S INCLUDED
-- Installable website app (PWA)
-- Daily quests, XP, levels, companion evolution, achievements and original synthesized chimes
-- Local progress saving in the browser
-- Offline caching after the first successful visit
-- Export-save button for a backup
+NEW IN THIS UPDATE
+- Player profile chip with equipped badge, title, and profile frame.
+- Avatar Studio with a layered character preview, face selection, outfit skins, hair, accessories, and visible aura/frame effects.
+- Cosmetic Collection with category filters and equip/unequip behavior.
+- Reward Vault with milestone crates that award actual collection items.
+- Weekly challenges that award a rotating cosmetic item.
+- Duplicate cosmetics convert into 25 cosmetic shards.
+- Accolades system with 32 challenges across progression, training, quests, consistency, collection, rebirth, and secret categories.
+- Accolade Score, completion percentage, and exclusive cosmetic rewards for selected difficult accolades.
+- Rebirth confirmation; cosmetics, accolades, score, achievements, and workout history remain.
+- Backward-compatible save migration using the existing psr-save-v2 local save key.
+- Service worker cache version updated to v3.
 
-IMPORTANT
-Progress is stored in the browser on the device where you use the app. It does not automatically sync between your computer and iPhone. Use Export my save for a backup.
+PUBLISHING THE UPDATE
+1. Keep a backup: open the current app and use Export my save if you want a separate copy of your progress.
+2. Extract this ZIP.
+3. Open the extracted project-strong-reborn folder.
+4. Upload ALL files inside that folder to the existing GitHub repository apexshadow07/project-strong-reborn. Do not upload the ZIP itself.
+5. Commit the changes to the main branch.
+6. Wait for GitHub Pages to publish.
+7. On iPhone, open https://apexshadow07.github.io/project-strong-reborn/ in Safari, refresh, then close and reopen the installed app. The service worker cache version is bumped to v3.
 
-HOW TO PUBLISH FREE WITH GITHUB PAGES
-1. On your computer, open https://github.com and sign in or create an account (follow the site's age and family rules).
-2. Create a new repository named project-strong-reborn. Choose Public. Do not add a README, license, or .gitignore.
-3. Open the new repository and choose Add file > Upload files.
-4. Extract this ZIP first. Drag ALL files inside the project-strong-reborn folder into the upload area (including app.js, sw.js, manifest.webmanifest, icons, and index.html).
-5. Commit the upload.
-6. Open Settings > Pages.
-7. Under Build and deployment, choose Deploy from a branch. Select main and /(root), then Save.
-8. Wait a minute or two. GitHub Pages will show a website address ending in github.io/project-strong-reborn.
+IMPORTANT SAVE NOTES
+- The app continues using the existing psr-save-v2 key so existing local progress is migrated instead of intentionally reset.
+- Saves are local to each device/browser. They do not automatically sync between computer and phone.
+- Export my save creates a JSON backup. Keep it private.
+- Do not use Reset demo unless you intentionally want to erase local progress.
 
-INSTALL ON IPHONE
-1. Open that GitHub Pages address in Safari on your iPhone.
-2. Tap the Share button (square with arrow).
-3. Scroll and tap Add to Home Screen.
-4. If shown, enable Open as Web App, then tap Add.
-5. Launch Project Strong from the new Home Screen icon.
-
-UPDATES
-When you change website files later, upload/commit the changed files to the same repository. Reopen the app online to receive the update. If an old version remains, close the app fully and reopen it with internet.
-
-PRIVACY
-This version stores progress in local browser storage. It does not have accounts, ads, payments, or a server database. Do not upload personal or sensitive information. Keep exported save files private.
+TESTING NOTES
+- Crates unlock at level milestones (10, 20, ... 100).
+- Weekly challenge: complete any 3 daily quests during the current week, then claim the rotating cosmetic reward.
+- Accolades award points once when their conditions are met. Some difficult accolades also unlock cosmetics; ordinary accolades only add score.
+- Cosmetic items can be equipped from Collection. Duplicate items convert to 25 shards.

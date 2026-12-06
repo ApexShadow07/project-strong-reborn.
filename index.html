@@ -31,21 +31,46 @@ section[hidden]{display:none!important}.achievement{padding:12px 0;border-bottom
 footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e7fff1;color:#123527;padding:12px 18px;border-radius:14px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
 #toast.show{opacity:1}
+
+.profile-chip{display:flex;align-items:center;gap:8px;background:#101e31;border:1px solid #2b4260;border-radius:16px;padding:6px 10px;min-width:0}
+.mini-avatar{width:43px;height:43px;border:2px solid #328ff0;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#12345b,#080b12);font-size:23px;position:relative;flex-shrink:0}
+.mini-avatar:after{content:"";position:absolute;inset:-5px;border:2px solid var(--frame,#328ff0);border-radius:16px;pointer-events:none}
+.profile-chip .small{line-height:1.3}.tabs{grid-template-columns:repeat(4,1fr)}
+.avatar-stage{min-height:230px;border:1px solid #2b4260;border-radius:18px;background:radial-gradient(circle at 50% 35%,#183c65,#0b1422 70%);display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;overflow:hidden;margin:12px 0}
+.avatar-figure{width:138px;height:176px;position:relative;display:flex;align-items:center;flex-direction:column;justify-content:flex-start;filter:drop-shadow(0 8px 12px #0008)}
+.avatar-head{width:76px;height:76px;border-radius:48% 48% 45% 45%;background:#e6b995;border:3px solid #f4d2b6;display:grid;place-items:center;font-size:43px;z-index:2;position:relative}
+.avatar-hair{position:absolute;top:-9px;font-size:39px;z-index:3}.avatar-accessory{position:absolute;top:49px;right:5px;font-size:27px;z-index:4}
+.avatar-body{width:110px;height:88px;border-radius:32px 32px 18px 18px;margin-top:5px;background:linear-gradient(145deg,#168bff,#07417e);border:3px solid #8cc8ff;display:grid;place-items:center;font-size:30px;z-index:1}
+.avatar-legs{display:flex;gap:12px;margin-top:-2px}.avatar-leg{width:27px;height:29px;background:#182c46;border-radius:5px 5px 10px 10px}
+.avatar-aura{position:absolute;inset:18px 25px;border:3px solid #43a6ff;border-radius:48%;box-shadow:0 0 18px #168bff, inset 0 0 20px #168bff55;animation:pulse 2.3s infinite;pointer-events:none}
+@keyframes pulse{50%{transform:scale(1.07);opacity:.55}}
+.avatar-frame{position:absolute;inset:9px;border:3px solid #398ff0;border-radius:17px;pointer-events:none}
+.cosmetic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cosmetic-card,.accolade-card{background:#0d1726;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.cosmetic-icon{font-size:28px;margin-bottom:5px}.cosmetic-card.equipped{border-color:#238dff;box-shadow:0 0 0 1px #238dff44}
+.rarity{font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:#8fc7ff;font-weight:900}
+.accolade-card.done{border-color:#287cc7}.accolade-card .bar{height:7px}
+.category-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.category-btn{font-size:12px;padding:8px 10px}
+.reward-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+@media(min-width:560px){.cosmetic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:430px){.tabs button{font-size:11px;padding:10px 3px}.profile-chip{padding:5px}.profile-chip .small{display:none}.brand{font-size:18px}}
+
 </style>
 </head>
 <body>
 <main>
- <header class="top"><div><div class="eyebrow">YOUR TRAINING ADVENTURE</div><div class="brand">PROJECT STRONG <span>: REBORN</span></div></div><button class="btn" id="sound">🔊 Sound ON</button></header>
+ <header class="top"><div><div class="eyebrow">YOUR TRAINING ADVENTURE</div><div class="brand">PROJECT STRONG <span>: REBORN</span></div></div><div style="display:flex;align-items:center;gap:8px"><div class="profile-chip" id="profileChip"><div class="mini-avatar" id="miniAvatar"><span id="miniFace">🙂</span><span id="miniBadge" style="position:absolute;right:-5px;bottom:-5px;font-size:13px;background:#10243b;border:1px solid #4c9fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center">🔰</span></div><div><b id="profileLevel">LEVEL 1</b><div class="small muted" id="profileTitle">ROOKIE</div></div></div><button class="btn" id="sound">🔊</button></div></header>
  <div class="panel hero">
   <div class="row"><div><div class="small">PLAYER PROFILE</div><div class="big" id="level">LEVEL 1</div><div class="small" id="rank">Rookie Trainer</div></div><div style="text-align:right"><div class="small">TOTAL XP</div><div class="big" id="xp">0</div><div class="small">REBIRTHS: <b id="rebirths">0</b></div></div></div>
   <div class="row small" style="margin-top:17px"><span>LEVEL PROGRESS</span><span id="xptext">0 / 100 XP</span></div><div class="bar"><div class="fill" id="xpbar" style="width:0%"></div></div>
  </div>
- <div class="statgrid"><div class="panel"><div class="small muted">WORKOUTS COMPLETED</div><div class="big" id="workouts">0</div></div><div class="panel"><div class="small muted">QUESTS COMPLETED</div><div class="big" id="quests">0</div></div></div>
+ <div class="statgrid"><div class="panel"><div class="small muted">WORKOUTS COMPLETED</div><div class="big" id="workouts">0</div></div><div class="panel"><div class="small muted">QUESTS COMPLETED</div><div class="big" id="questCount">0</div></div></div>
  <div class="panel">
   <div class="row"><b>🐾 YOUR COMPANION</b><span class="tag" id="petstage">STAGE 1</span></div><div class="pet" id="petemoji">🌱</div><div class="petname" id="petname">Sproutling</div><div class="muted small" style="text-align:center" id="petdesc">A tiny companion ready to grow with you.</div>
   <div class="row small" style="margin-top:15px"><span>EVOLUTION</span><span id="petprogress">LEVEL 1 / 5</span></div><div class="bar"><div class="fill" id="petbar" style="width:0%"></div></div><div class="small muted" style="text-align:center;margin-top:8px" id="petnext"></div><div class="small muted" id="legacy" style="margin-top:12px"></div>
  </div>
- <nav class="tabs"><button class="btn primary" data-tab="quests">⚔️ Quests</button><button class="btn" data-tab="training">🏋️ Training</button><button class="btn" data-tab="achievements">🏆 Achievements</button><button class="btn" data-tab="avatar">🧑 Avatar</button><button class="btn" data-tab="rewards">🎁 Rewards</button></nav>
+ <nav class="tabs"><button class="btn primary" data-tab="quests">⚔️ Quests</button><button class="btn" data-tab="training">🏋️ Training</button><button class="btn" data-tab="achievements">🏆 Achievements</button><button class="btn" data-tab="accolades">🏅 Accolades</button><button class="btn" data-tab="avatar">🧑 Avatar</button><button class="btn" data-tab="collection">🎒 Collection</button><button class="btn" data-tab="rewards">🎁 Rewards</button></nav>
  <section id="quests">
   <div class="panel"><div class="row"><b>⚔️ DAILY QUESTS</b><span class="tag" id="date"></span></div><p class="small muted">Small missions. Steady progress. Recovery counts.</p><div id="questlist"></div></div>
  </section>
@@ -56,18 +81,21 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
   <div class="panel"><b>🏆 ACHIEVEMENT HALL</b><p class="small muted">Original achievement chimes — rare unlocks get a special sound.</p><div id="achievementlist"></div></div>
  </section>
 
+ <section id="accolades" hidden>
+  <div class="panel"><div class="row"><b>🏅 HORIZON ACCOLADES</b><span class="tag" id="accoladeCount">0 / 0</span></div><div class="big" id="accoladeScore">0</div><div class="small muted">TOTAL ACCOLADE SCORE</div><div class="bar"><div class="fill" id="accoladeBar" style="width:0%"></div></div><div class="small muted" id="accoladeSummary" style="margin-top:7px">Complete challenges to build your score.</div><div class="category-row" id="accoladeFilters"></div><div id="accoladeList"></div></div>
+ </section>
  <section id="avatar" hidden>
-  <div class="panel"><div class="row"><b>🧑 MY STRONG AVATAR</b><span class="tag">CHARACTER CREATOR</span></div><div id="avatarPreview" style="font-size:76px;text-align:center;padding:14px">🧑🏻‍🚀</div><p class="small muted">Make a character that feels like you. Your choices are saved on this device.</p>
-   <label class="small" for="avatarFace">Face</label><select class="btn" id="avatarFace" style="width:100%;margin:5px 0 12px"><option value="🙂">Smile</option><option value="😎">Cool</option><option value="😄">Happy</option><option value="🤓">Smart</option></select>
-   <label class="small" for="avatarHair">Hair style</label><select class="btn" id="avatarHair" style="width:100%;margin:5px 0 12px"><option>Short</option><option>Curly</option><option>Spiky</option><option>Long</option><option>Cap</option></select>
-   <label class="small" for="avatarOutfit">Outfit</label><select class="btn" id="avatarOutfit" style="width:100%;margin:5px 0 12px"><option>Blue training gear</option><option>Black training gear</option><option>White training gear</option><option>Legendary outfit</option></select>
-   <label class="small" for="avatarAccessory">Accessory</label><select class="btn" id="avatarAccessory" style="width:100%;margin:5px 0 12px"><option>None</option><option>Headphones</option><option>Cap</option><option>Star aura</option></select>
-   <button class="btn primary" id="saveAvatar">Save character</button>
+  <div class="panel"><div class="row"><b>🧑 PLAYER CUSTOMIZATION</b><span class="tag">AVATAR STUDIO</span></div>
+   <div class="avatar-stage" id="avatarStage"><div class="avatar-frame" id="stageFrame"></div><div class="avatar-aura" id="stageAura"></div><div class="avatar-figure"><div class="avatar-hair" id="stageHair">💈</div><div class="avatar-head" id="stageFace">🙂</div><div class="avatar-accessory" id="stageAccessory"></div><div class="avatar-body" id="stageOutfit">🔵</div><div class="avatar-legs"><div class="avatar-leg"></div><div class="avatar-leg"></div></div></div><div class="small muted" id="stageTitle">ROOKIE</div><div class="tag" id="stageBadge" style="margin-top:5px">🔰 First Steps</div></div>
+   <p class="small muted">Tap your character to cycle face expressions. Equip unlocked skins, hair, accessories, auras, frames, badges, and titles in your Collection.</p><div class="row"><b>Currently equipped</b><span class="tag" id="equippedSummary">Starter set</span></div><div id="avatarEquipSummary" class="small muted" style="margin-top:8px"></div><button class="btn" data-goto="collection" style="margin-top:12px">Open Collection →</button>
   </div>
  </section>
+ <section id="collection" hidden>
+  <div class="panel"><div class="row"><b>🎒 COSMETIC COLLECTION</b><span class="tag" id="collectionCount">0 ITEMS</span></div><p class="small muted">Every reward you earn lives here. Select an item to equip it.</p><div class="category-row" id="collectionFilters"></div><div class="cosmetic-grid" id="collectionGrid"></div></div>
+ </section>
  <section id="rewards" hidden>
-  <div class="panel"><div class="row"><b>🎁 LEGENDARY REWARD VAULT</b><span class="tag" id="crateCount">0 CRATES</span></div><p class="small muted">Earn milestone crates by leveling up. Rewards are cosmetic titles and avatar flair—no pressure to grind.</p><div id="cratelist"></div></div>
-  <div class="panel"><b>📅 WEEKLY CHALLENGE</b><p class="small muted" id="weeklyText">Complete any 3 quests this week for a bonus reward.</p><div class="bar"><div class="fill" id="weeklyBar" style="width:0%"></div></div><button class="btn primary" id="weeklyClaim" style="margin-top:12px" disabled>Complete 3 quests to claim</button></div>
+  <div class="panel"><div class="row"><b>🎁 REWARD VAULT</b><span class="tag" id="crateCount">0 CRATES</span></div><p class="small muted">Milestone crates award real collection items. Duplicate cosmetics convert into shards.</p><div id="cratelist"></div><div class="small muted" style="margin-top:10px">Cosmetic shards: <b id="shards">0</b></div></div>
+  <div class="panel"><b>📅 WEEKLY CHALLENGE</b><p class="small muted" id="weeklyText">Complete any 3 daily quests this week for a bonus reward.</p><div class="bar"><div class="fill" id="weeklyBar" style="width:0%"></div></div><button class="btn primary" id="weeklyClaim" style="margin-top:12px" disabled>Complete 3 quests to claim</button><div class="small muted" id="weeklyRewardPreview" style="margin-top:8px">Reward: Weekly Champion badge</div></div>
   <div class="panel"><b>🔥 CONSISTENCY</b><div class="big"><span id="streak">0</span> active days</div><p class="small muted">Rest days never erase your progress. This tracks days you chose to check in.</p></div>
  </section>
  <div class="panel"><b>📜 ADVENTURE LOG</b><div id="history" class="small muted" style="margin-top:10px">Your journey starts here.</div></div>
