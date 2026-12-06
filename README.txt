@@ -1,6 +1,11 @@
-PROJECT STRONG: REBORN — NO AVATAR SYSTEM UPDATE
+PROJECT STRONG: REBORN — NO AVATARS + INFINITE STRENGTH UPDATE
 
 WHAT THIS VERSION DOES
+- Adds an uncapped, permanent Strength Level track, separate from regular Player Level.
+- Completed training workouts award 35 Strength XP. Recovery sessions do not award Strength XP.
+- Strength XP requirements rise by 10 for each new Strength Level (starting at 100 XP).
+- Strength Level, current Strength XP, and lifetime Strength XP survive Rebirth.
+- Rebirth resets regular Player Level / XP and the current companion journey, but preserves lifetime workouts and Strength progression.
 - Completely removes the Avatar tab and Avatar Studio.
 - Removes the full-body character creator and all body, hair, outfit, and accessory customization.
 - Keeps only the small emoji profile icon in the top bar. Tap it to cycle through emoji collectibles you own.
@@ -8,7 +13,7 @@ WHAT THIS VERSION DOES
 - Keeps the Collection, Rewards, Accolades, Achievements, Training, Quests, companion, XP, levels, and Rebirth systems.
 - Keeps milestone crates, weekly rewards, cosmetic inventory, duplicate-to-shards behavior, and Accolade rewards.
 - Existing local save key remains psr-save-v2. Old avatar-only save fields are ignored/removed during migration; levels, XP, quests, workouts, achievements, collection, crates, accolades, and history are preserved.
-- Service worker cache updated to v6.
+- Service worker cache updated to v7.
 
 PUBLISHING
 1. Export your save in the current app as a backup before replacing files.
