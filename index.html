@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080B12">
-<meta name="description" content="Project Strong: Reborn — train, complete quests, level up, and grow your companions.">
+<meta name="description" content="Project Strong: Reborn — train, level up, and grow stronger with your companion.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -12,86 +12,242 @@
 <style>
 :root{color-scheme:dark;--bg:#080b12;--panel:#111827;--line:#263449;--text:#f4f7fb;--muted:#a7b2c3;--green:#168bff;--deep:#071b35}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:760px;margin:auto;padding:18px 15px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
-.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:800}.brand{font-size:22px;font-weight:950;letter-spacing:-.8px}.brand span{color:var(--green)}
+main{max-width:760px;margin:auto;padding:18px 15px 50px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:800}
+.brand{font-size:22px;font-weight:950;letter-spacing:-.8px}.brand span{color:var(--green)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0}
 .hero{background:linear-gradient(130deg,#08264a,#111827);border:0}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted)}.small{font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.muted{color:var(--muted)}.small{font-size:12px}
 .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.statgrid .panel{margin:0}
-.big{font-size:27px;font-weight:900}.bar{height:10px;background:#253449;border-radius:30px;overflow:hidden;margin-top:8px}.fill{height:100%;background:var(--green);border-radius:30px;transition:width .25s}
-.pet{text-align:center;font-size:76px;padding:12px}.petname{text-align:center;font-size:22px;font-weight:900}
-button{font:inherit;color:inherit;cursor:pointer}.btn{border:1px solid var(--line);background:#172438;padding:10px 13px;border-radius:12px;font-weight:750}
-.primary{background:#0878e8;border-color:#0878e8;color:white}.btn:disabled{opacity:.45;cursor:not-allowed}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.tabs button{font-size:13px;padding:11px 5px}
-.quest{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.quest:last-child{border:0}
+.big{font-size:27px;font-weight:900}
+.bar{height:10px;background:#253449;border-radius:30px;overflow:hidden;margin-top:8px}
+.fill{height:100%;background:var(--green);border-radius:30px;transition:width .25s}
+.pet{text-align:center;font-size:76px;padding:12px}
+.petname{text-align:center;font-size:22px;font-weight:900}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:#172438;padding:10px 13px;border-radius:12px;font-weight:750}
+.primary{background:#0878e8;border-color:#0878e8;color:white}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.tabs button{font-size:13px;padding:11px 5px}
+.quest{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.quest:last-child{border:0}
 .questinfo{flex:1;min-width:0}.questinfo p{margin:4px 0 0;font-size:12px;color:var(--muted)}
 .tag{font-size:11px;border:1px solid var(--line);padding:4px 8px;border-radius:20px;color:var(--muted)}
-ul{padding-left:20px;line-height:1.8;font-size:14px}.session{margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:14px}
-section[hidden]{display:none!important}.achievement{padding:12px 0;border-bottom:1px solid var(--line)}.achievement:last-child{border:0}
+ul{padding-left:20px;line-height:1.8;font-size:14px}
+.session{margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:14px}
+.today-session{border-color:#238dff;box-shadow:0 0 0 1px #238dff44}
+.recovery-session{border-color:#3d5a4c}
+section[hidden]{display:none!important}
+.achievement{padding:12px 0;border-bottom:1px solid var(--line)}.achievement:last-child{border:0}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e7fff1;color:#123527;padding:12px 18px;border-radius:14px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e7fff1;color:#123527;padding:12px 18px;border-radius:14px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center;z-index:50}
 #toast.show{opacity:1}
-
 .profile-chip{display:flex;align-items:center;gap:8px;background:#101e31;border:1px solid #2b4260;border-radius:16px;padding:6px 10px;min-width:0}
 .profile-emoji{width:43px;height:43px;border:2px solid #328ff0;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#12345b,#080b12);font-size:23px;position:relative;flex-shrink:0}
-.profile-emoji:before{content:"";position:absolute;inset:-8px;border:3px solid var(--aura-color,transparent);border-radius:19px;box-shadow:0 0 12px var(--aura-glow,transparent);pointer-events:none;opacity:var(--aura-opacity,0)}.profile-emoji:after{content:"";position:absolute;inset:-4px;border:2px solid var(--frame,#328ff0);border-radius:16px;pointer-events:none}
-.profile-chip .small{line-height:1.3}.tabs{grid-template-columns:repeat(3,1fr)}
+.profile-emoji:before{content:"";position:absolute;inset:-8px;border:3px solid var(--aura-color,transparent);border-radius:19px;box-shadow:0 0 12px var(--aura-glow,transparent);pointer-events:none;opacity:var(--aura-opacity,0)}
+.profile-emoji:after{content:"";position:absolute;inset:-4px;border:2px solid var(--frame,#328ff0);border-radius:16px;pointer-events:none}
+.profile-chip .small{line-height:1.3}
 .cosmetic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .cosmetic-card,.accolade-card{background:#0d1726;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
-.cosmetic-icon{font-size:28px;margin-bottom:5px}.cosmetic-card.equipped{border-color:#238dff;box-shadow:0 0 0 1px #238dff44}
+.cosmetic-icon{font-size:28px;margin-bottom:5px}
+.cosmetic-card.equipped{border-color:#238dff;box-shadow:0 0 0 1px #238dff44}
 .rarity{font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:#8fc7ff;font-weight:900}
-.accolade-card.done{border-color:#287cc7}.accolade-card .bar{height:7px}
+.accolade-card.done{border-color:#287cc7}
 .category-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
 .category-btn{font-size:12px;padding:8px 10px}
 .reward-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
-.today-session{border-color:#238dff;box-shadow:0 0 0 1px #238dff44}
-.recovery-session{border-color:#3d5a4c}
-.streak-box{display:flex;gap:12px;align-items:center;margin-top:8px}
-.streak-box .big{font-size:22px}
+.streak-box{display:flex;gap:18px;align-items:flex-end;margin-top:6px}
+.streak-box .big{font-size:24px}
+.effort-btn{flex:1;font-size:13px;padding:8px 6px}
 @media(min-width:560px){.cosmetic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:430px){.tabs button{font-size:11px;padding:10px 3px}.profile-chip{padding:5px}.profile-chip .small{display:none}.brand{font-size:18px}}
-
 </style>
 </head>
 <body>
 <main>
- <header class="top"><div><div class="eyebrow">YOUR TRAINING ADVENTURE</div><div class="brand">PROJECT STRONG <span>: REBORN</span></div></div><div style="display:flex;align-items:center;gap:8px"><div class="profile-chip" id="profileChip"><div class="profile-emoji" id="profileEmoji" role="button" tabindex="0" aria-label="Change profile emoji"><span id="profileEmojiIcon">🌟</span><span id="profileBadge" style="position:absolute;right:-5px;bottom:-5px;font-size:13px;background:#10243b;border:1px solid #4c9fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center">🔰</span></div><div><b id="profileLevel">LEVEL 1</b><div class="small muted" id="profileTitle">ROOKIE</div></div></div><button class="btn" id="sound">🔊</button></div></header>
- <div class="panel hero">
-  <div class="row"><div><div class="small">PLAYER PROFILE</div><div class="big" id="level">LEVEL 1</div><div class="small" id="rank">Rookie Trainer</div></div><div style="text-align:right"><div class="small">TOTAL XP</div><div class="big" id="xp">0</div><div class="small">REBIRTHS: <b id="rebirths">0</b></div></div></div>
-  <div class="row small" style="margin-top:17px"><span>LEVEL PROGRESS</span><span id="xptext">0 / 100 XP</span></div><div class="bar"><div class="fill" id="xpbar" style="width:0%"></div></div>
- </div>
- <div class="statgrid"><div class="panel"><div class="small muted">WORKOUTS COMPLETED</div><div class="big" id="workouts">0</div></div>
-  <div class="panel hero"><div class="row"><div><div class="small">PERMANENT PROGRESSION</div><div class="big" id="strengthLevel">STRENGTH LEVEL 1</div><div class="small muted">No cap · Never resets with Rebirth</div></div><div style="text-align:right"><div class="small">LIFETIME STRENGTH XP</div><div class="big" id="strengthTotalXP">0</div></div></div><div class="row small" style="margin-top:14px"><span>NEXT STRENGTH LEVEL</span><span id="strengthXPText">0 / 100 STRENGTH XP</span></div><div class="bar"><div class="fill" id="strengthXPBar" style="width:0%"></div></div><p class="small muted" style="margin:10px 0 0">Complete training workouts to earn Strength XP. Your Strength Level and XP are permanent.</p></div><div class="panel"><div class="small muted">QUESTS COMPLETED</div><div class="big" id="questCount">0</div></div></div>
- <div class="panel">
-  <div class="row"><b>🐾 YOUR COMPANION</b><span class="tag" id="petstage">STAGE 1</span></div><div class="pet" id="petemoji">🌱</div><div class="petname" id="petname">Sproutling</div><div class="muted small" style="text-align:center" id="petdesc">A tiny companion ready to grow with you.</div>
-  <div class="row small" style="margin-top:15px"><span>EVOLUTION</span><span id="petprogress">LEVEL 1 / 5</span></div><div class="bar"><div class="fill" id="petbar" style="width:0%"></div></div><div class="small muted" style="text-align:center;margin-top:8px" id="petnext"></div><div class="small muted" id="legacy" style="margin-top:12px"></div>
- </div>
- <nav class="tabs"><button class="btn primary" data-tab="quests">⚔️ Quests</button><button class="btn" data-tab="training">🏋️ Training</button><button class="btn" data-tab="achievements">🏆 Achievements</button><button class="btn" data-tab="accolades">🏅 Accolades</button><button class="btn" data-tab="collection">🎒 Collection</button><button class="btn" data-tab="rewards">🎁 Rewards</button></nav>
- <section id="quests">
-  <div class="panel"><div class="row"><b>⚔️ DAILY QUESTS</b><span class="tag" id="date"></span></div><p class="small muted">Small missions. Steady progress. Recovery counts.</p><div id="questlist"></div></div>
- </section>
- <section id="training" hidden>
-  <div class="panel"><b>🏋️ TRAINING HQ</b><p class="small muted">A gentle five-day rotation with two recovery days. Keep every movement controlled, take breaks, and stop if anything hurts. Ask a trusted adult to help check your form.</p><div id="sessions"></div></div>
- </section>
- <section id="achievements" hidden>
-  <div class="panel"><b>🏆 ACHIEVEMENT HALL</b><p class="small muted">Original achievement chimes — rare unlocks get a special sound.</p><div id="achievementlist"></div></div>
- </section>
+  <header class="top">
+    <div>
+      <div class="eyebrow">YOUR TRAINING ADVENTURE</div>
+      <div class="brand">PROJECT STRONG <span>: REBORN</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="profile-chip" id="profileChip">
+        <div class="profile-emoji" id="profileEmoji" role="button" tabindex="0" aria-label="Change profile emoji">
+          <span id="profileEmojiIcon">🌟</span>
+          <span id="profileBadge" style="position:absolute;right:-5px;bottom:-5px;font-size:13px;background:#10243b;border:1px solid #4c9fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center">🔰</span>
+        </div>
+        <div>
+          <b id="profileLevel">STR 1</b>
+          <div class="small muted" id="profileTitle">ROOKIE</div>
+        </div>
+      </div>
+      <button class="btn" id="sound">🔊</button>
+    </div>
+  </header>
 
- <section id="accolades" hidden>
-  <div class="panel"><div class="row"><b>🏅 HORIZON ACCOLADES</b><span class="tag" id="accoladeCount">0 / 0</span></div><div class="big" id="accoladeScore">0</div><div class="small muted">TOTAL ACCOLADE SCORE</div><div class="bar"><div class="fill" id="accoladeBar" style="width:0%"></div></div><div class="small muted" id="accoladeSummary" style="margin-top:7px">Complete challenges to build your score.</div><div class="category-row" id="accoladeFilters"></div><div id="accoladeList"></div></div>
- </section>
+  <div class="panel hero">
+    <div class="row">
+      <div>
+        <div class="small">PLAYER PROFILE</div>
+        <div class="big" id="level">LEVEL 1</div>
+        <div class="small" id="rank">Rookie · First Journey</div>
+      </div>
+      <div style="text-align:right">
+        <div class="small">TOTAL XP</div>
+        <div class="big" id="xp">0</div>
+        <div class="small">REBIRTHS: <b id="rebirths">0</b></div>
+      </div>
+    </div>
+    <div class="row small" style="margin-top:17px"><span>LEVEL PROGRESS</span><span id="xptext">0 / 100 XP</span></div>
+    <div class="bar"><div class="fill" id="xpbar" style="width:0%"></div></div>
+  </div>
 
- <section id="collection" hidden>
-  <div class="panel"><div class="row"><b>🎒 COSMETIC COLLECTION</b><span class="tag" id="collectionCount">0 ITEMS</span></div><p class="small muted">Every reward you earn lives here. Select an item to equip it.</p><div class="category-row" id="collectionFilters"></div><div class="cosmetic-grid" id="collectionGrid"></div></div>
- </section>
- <section id="rewards" hidden>
-  <div class="panel"><div class="row"><b>🎁 REWARD VAULT</b><span class="tag" id="crateCount">0 CRATES</span></div><p class="small muted">Milestone crates award real collection items. Duplicate cosmetics convert into shards.</p><div id="cratelist"></div><div class="small muted" style="margin-top:10px">Cosmetic shards: <b id="shards">0</b></div></div>
-  <div class="panel"><b>📅 WEEKLY CHALLENGE</b><p class="small muted" id="weeklyText">Complete any 3 daily quests this week for a bonus reward.</p><div class="bar"><div class="fill" id="weeklyBar" style="width:0%"></div></div><button class="btn primary" id="weeklyClaim" style="margin-top:12px" disabled>Complete 3 quests to claim</button><div class="small muted" id="weeklyRewardPreview" style="margin-top:8px">Reward: Weekly Champion badge</div></div>
-  <div class="panel"><b>🔥 CONSISTENCY</b><div class="streak-box"><div><div class="big"><span id="streak">0</span> day streak</div><div class="small muted">Current</div></div><div><div class="big"><span id="bestStreak">0</span></div><div class="small muted">Best streak</div></div></div><p class="small muted" style="margin-top:10px">Rest days never erase your progress. Showing up consistently builds real strength.</p></div>
- </section>
- <div class="panel"><b>📜 ADVENTURE LOG</b><div id="history" class="small muted" style="margin-top:10px">Your journey starts here.</div></div>
- <div class="panel"><b>✨ REBIRTH PORTAL</b><p class="small muted">Reach level 100 to begin again with a new companion. Regular level resets; Strength Level, Strength XP, lifetime workouts, cosmetics, accolades, achievements, and history stay saved.</p><button class="btn primary" id="rebirth" disabled>🔒 Requires Level 100</button></div>
- <footer>PROJECT STRONG · FREE · YOUR JOURNEY, YOUR PACE<br><button class="btn" id="export" style="margin-top:10px">Export my save</button> <button class="btn" id="reset" style="margin-top:10px">Reset demo</button></footer>
-</main><div id="toast"></div>
+  <div class="statgrid">
+    <div class="panel">
+      <div class="small muted">WORKOUTS COMPLETED</div>
+      <div class="big" id="workouts">0</div>
+    </div>
+    <div class="panel hero">
+      <div class="row">
+        <div>
+          <div class="small">PERMANENT PROGRESSION</div>
+          <div class="big" id="strengthLevel">STRENGTH LEVEL 1</div>
+          <div class="small muted">Never resets with Rebirth</div>
+        </div>
+        <div style="text-align:right">
+          <div class="small">LIFETIME STRENGTH XP</div>
+          <div class="big" id="strengthTotalXP">0</div>
+        </div>
+      </div>
+      <div class="row small" style="margin-top:14px">
+        <span>NEXT STRENGTH LEVEL</span>
+        <span id="strengthXPText">0 / 100 STRENGTH XP</span>
+      </div>
+      <div class="bar"><div class="fill" id="strengthXPBar" style="width:0%"></div></div>
+      <p class="small muted" style="margin:10px 0 0">Training days build permanent Strength. Recovery days protect your progress.</p>
+    </div>
+    <div class="panel">
+      <div class="small muted">QUESTS COMPLETED</div>
+      <div class="big" id="questCount">0</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="row"><b>🐾 YOUR COMPANION</b><span class="tag" id="petstage">STAGE 1</span></div>
+    <div class="pet" id="petemoji">🌱</div>
+    <div class="petname" id="petname">Sproutling</div>
+    <div class="muted small" style="text-align:center" id="petdesc">A tiny companion ready to grow with you.</div>
+    <div class="row small" style="margin-top:15px"><span>EVOLUTION</span><span id="petprogress">LEVEL 1 / 5</span></div>
+    <div class="bar"><div class="fill" id="petbar" style="width:0%"></div></div>
+    <div class="small muted" style="text-align:center;margin-top:8px" id="petnext"></div>
+    <div class="small muted" id="legacy" style="margin-top:12px"></div>
+  </div>
+
+  <nav class="tabs">
+    <button class="btn primary" data-tab="quests">⚔️ Quests</button>
+    <button class="btn" data-tab="training">🏋️ Training</button>
+    <button class="btn" data-tab="achievements">🏆 Achievements</button>
+    <button class="btn" data-tab="accolades">🏅 Accolades</button>
+    <button class="btn" data-tab="collection">🎒 Collection</button>
+    <button class="btn" data-tab="rewards">🎁 Rewards</button>
+  </nav>
+
+  <section id="quests">
+    <div class="panel">
+      <div class="row"><b>⚔️ DAILY QUESTS</b><span class="tag" id="date"></span></div>
+      <p class="small muted">Small missions. Steady progress. Recovery counts.</p>
+      <div id="questlist"></div>
+    </div>
+  </section>
+
+  <section id="training" hidden>
+    <div class="panel">
+      <b>🏋️ TRAINING HQ</b>
+      <p class="small muted">Five training days + two recovery days. Move with control. Stop if anything hurts.</p>
+      <div id="sessions"></div>
+    </div>
+  </section>
+
+  <section id="achievements" hidden>
+    <div class="panel">
+      <b>🏆 ACHIEVEMENT HALL</b>
+      <p class="small muted">Rare unlocks play a special sound.</p>
+      <div id="achievementlist"></div>
+    </div>
+  </section>
+
+  <section id="accolades" hidden>
+    <div class="panel">
+      <div class="row"><b>🏅 HORIZON ACCOLADES</b><span class="tag" id="accoladeCount">0 / 0</span></div>
+      <div class="big" id="accoladeScore">0</div>
+      <div class="small muted">TOTAL ACCOLADE SCORE</div>
+      <div class="bar"><div class="fill" id="accoladeBar" style="width:0%"></div></div>
+      <div class="small muted" id="accoladeSummary" style="margin-top:7px">Complete challenges to build your score.</div>
+      <div class="category-row" id="accoladeFilters"></div>
+      <div id="accoladeList"></div>
+    </div>
+  </section>
+
+  <section id="collection" hidden>
+    <div class="panel">
+      <div class="row"><b>🎒 COSMETIC COLLECTION</b><span class="tag" id="collectionCount">0 ITEMS</span></div>
+      <p class="small muted">Equip items to customize your profile.</p>
+      <div class="category-row" id="collectionFilters"></div>
+      <div class="cosmetic-grid" id="collectionGrid"></div>
+    </div>
+  </section>
+
+  <section id="rewards" hidden>
+    <div class="panel">
+      <div class="row"><b>🎁 REWARD VAULT</b><span class="tag" id="crateCount">0 CRATES</span></div>
+      <p class="small muted">Milestone crates award cosmetics. Duplicates become shards.</p>
+      <div id="cratelist"></div>
+      <div class="small muted" style="margin-top:10px">Cosmetic shards: <b id="shards">0</b></div>
+    </div>
+    <div class="panel">
+      <b>📅 WEEKLY CHALLENGE</b>
+      <p class="small muted" id="weeklyText">Complete 3 daily quests this week.</p>
+      <div class="bar"><div class="fill" id="weeklyBar" style="width:0%"></div></div>
+      <button class="btn primary" id="weeklyClaim" style="margin-top:12px" disabled>Complete 3 quests to claim</button>
+      <div class="small muted" id="weeklyRewardPreview" style="margin-top:8px">Reward: Weekly Champion badge</div>
+    </div>
+    <div class="panel">
+      <b>🔥 CONSISTENCY</b>
+      <div class="streak-box">
+        <div>
+          <div class="big"><span id="streak">0</span></div>
+          <div class="small muted">Current streak</div>
+        </div>
+        <div>
+          <div class="big"><span id="bestStreak">0</span></div>
+          <div class="small muted">Best streak</div>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:12px">Showing up consistently is the real skill. Recovery days do not break your progress.</p>
+    </div>
+  </section>
+
+  <div class="panel">
+    <b>📜 ADVENTURE LOG</b>
+    <div id="history" class="small muted" style="margin-top:10px">Your journey starts here.</div>
+  </div>
+
+  <div class="panel">
+    <b>✨ REBIRTH PORTAL</b>
+    <p class="small muted">Reach level 100 to begin again with a new companion. Regular level resets. Strength Level, Strength XP, lifetime workouts, cosmetics, accolades and history stay saved.</p>
+    <button class="btn primary" id="rebirth" disabled>🔒 Requires Level 100</button>
+  </div>
+
+  <footer>
+    PROJECT STRONG · FREE · YOUR JOURNEY, YOUR PACE<br>
+    <button class="btn" id="export" style="margin-top:10px">Export my save</button>
+    <button class="btn" id="reset" style="margin-top:10px">Reset demo</button>
+  </footer>
+</main>
+<div id="toast"></div>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
