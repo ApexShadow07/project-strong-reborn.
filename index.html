@@ -44,6 +44,10 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
 .category-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
 .category-btn{font-size:12px;padding:8px 10px}
 .reward-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.today-session{border-color:#238dff;box-shadow:0 0 0 1px #238dff44}
+.recovery-session{border-color:#3d5a4c}
+.streak-box{display:flex;gap:12px;align-items:center;margin-top:8px}
+.streak-box .big{font-size:22px}
 @media(min-width:560px){.cosmetic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:430px){.tabs button{font-size:11px;padding:10px 3px}.profile-chip{padding:5px}.profile-chip .small{display:none}.brand{font-size:18px}}
 
@@ -83,7 +87,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
  <section id="rewards" hidden>
   <div class="panel"><div class="row"><b>🎁 REWARD VAULT</b><span class="tag" id="crateCount">0 CRATES</span></div><p class="small muted">Milestone crates award real collection items. Duplicate cosmetics convert into shards.</p><div id="cratelist"></div><div class="small muted" style="margin-top:10px">Cosmetic shards: <b id="shards">0</b></div></div>
   <div class="panel"><b>📅 WEEKLY CHALLENGE</b><p class="small muted" id="weeklyText">Complete any 3 daily quests this week for a bonus reward.</p><div class="bar"><div class="fill" id="weeklyBar" style="width:0%"></div></div><button class="btn primary" id="weeklyClaim" style="margin-top:12px" disabled>Complete 3 quests to claim</button><div class="small muted" id="weeklyRewardPreview" style="margin-top:8px">Reward: Weekly Champion badge</div></div>
-  <div class="panel"><b>🔥 CONSISTENCY</b><div class="big"><span id="streak">0</span> active days</div><p class="small muted">Rest days never erase your progress. This tracks days you chose to check in.</p></div>
+  <div class="panel"><b>🔥 CONSISTENCY</b><div class="streak-box"><div><div class="big"><span id="streak">0</span> day streak</div><div class="small muted">Current</div></div><div><div class="big"><span id="bestStreak">0</span></div><div class="small muted">Best streak</div></div></div><p class="small muted" style="margin-top:10px">Rest days never erase your progress. Showing up consistently builds real strength.</p></div>
  </section>
  <div class="panel"><b>📜 ADVENTURE LOG</b><div id="history" class="small muted" style="margin-top:10px">Your journey starts here.</div></div>
  <div class="panel"><b>✨ REBIRTH PORTAL</b><p class="small muted">Reach level 100 to begin again with a new companion. Regular level resets; Strength Level, Strength XP, lifetime workouts, cosmetics, accolades, achievements, and history stay saved.</p><button class="btn primary" id="rebirth" disabled>🔒 Requires Level 100</button></div>
